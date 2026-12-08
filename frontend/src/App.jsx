@@ -1,7 +1,6 @@
 
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
-
 import Navbar from "@/components/Navbar";
 import JobCard from "@/components/JobCard";
 import JobDetails from "@/components/JobDetails";
@@ -9,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import Register from "@/components/Register";
 import Login from "@/components/Login";
 import API from "@/lib/axios";
+import StudentDashboard from "@/components/StudentDashboard";
 
 function App() {
   const [jobs, setJobs] = useState([]);
@@ -113,6 +113,9 @@ function App() {
 
       {/* Login Page */}
       <Route path="/login" element={<Login />} />
+
+      {/* Student Dashboard */}
+      <Route path="/student/dashboard" element={<StudentDashboard />} />
 
     </Routes>
   );

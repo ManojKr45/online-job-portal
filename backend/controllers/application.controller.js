@@ -56,12 +56,13 @@ export const getAppliedJobs = async (req,res) => {
                 options:{sort:{createdAt:-1}},
             }
         });
-        if(!application){
-            return res.status(404).json({
-                message:"No Applications",
-                success:false
-            })
-        };
+        if (application.length === 0) {
+            return res.status(200).json({
+                message: "You have not applied for any jobs yet.",
+                application: [],
+                success: true
+            });
+        }
         return res.status(200).json({
             application,
             success:true
