@@ -1,37 +1,66 @@
 import { Company } from "../models/company.model.js";
 import getDataUri from "../utils/datauri.js";
 import cloudinary from "../utils/cloudinary.js";
+import { User } from "../models/user.model.js";
+
 
 export const registerCompany = async (req, res) => {
     try {
         const { companyName } = req.body;
+
         if (!companyName) {
             return res.status(400).json({
                 message: "Company name is required.",
                 success: false
             });
         }
+
         let company = await Company.findOne({ name: companyName });
+
         if (company) {
-            return res.status(400).json({
-                message: "You can't register same company.",
+            // Check whether this company belongs to another recruiter
+            if (company.userId.toString() !== req.id.toString()) {
+                return res.status(400).json({
+                    message: "You can't register same company.",
+                    success: false
+                });
+            }
+        } else {
+            // Create a new company if it doesn't exist
+            company = await Company.create({
+                name: companyName,
+                userId: req.id
+            });
+        }
+
+        // Link company with recruiter
+        const user = await User.findById(req.id);
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found.",
                 success: false
-            })
-        };
-        company = await Company.create({
-            name: companyName,
-            userId: req.id
-        });
+            });
+        }
+
+        user.profile.company = company._id;
+        await user.save();
 
         return res.status(201).json({
             message: "Company registered successfully.",
             company,
             success: true
-        })
+        });
+
     } catch (error) {
         console.log(error);
+        return res.status(500).json({
+            message: "Internal server error.",
+            success: false
+        });
     }
-}
+};
+
 export const getCompany = async (req, res) => {
     try {
         const userId = req.id; // logged in user id

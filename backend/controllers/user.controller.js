@@ -177,7 +177,9 @@ export const updateProfile = async (req, res) => {
 
 export const getProfile = async (req, res) => {
     try {
-        const user = await User.findById(req.id).select("-password");
+        const user = await User.findById(req.id)
+            .select("-password")
+            .populate("profile.company");
 
         if (!user) {
             return res.status(404).json({

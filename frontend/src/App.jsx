@@ -9,6 +9,10 @@ import Register from "@/components/Register";
 import Login from "@/components/Login";
 import API from "@/lib/axios";
 import StudentDashboard from "@/components/StudentDashboard";
+import RecruiterDashboard from "@/components/RecruiterDashboard";
+import PostJob from "@/components/PostJob";
+import Applicants from "@/components/Applicants";
+
 
 function App() {
   const [jobs, setJobs] = useState([]);
@@ -116,6 +120,11 @@ function App() {
 
       {/* Student Dashboard */}
       <Route path="/student/dashboard" element={<StudentDashboard />} />
+
+      <Route path="/recruiter/dashboard" element={<RecruiterDashboard />} />
+      <Route path="/recruiter/post-job" element={<PostJob />} />
+      <Route path="/recruiter/job/:id/applicants" element={<Applicants />}
+/>
 
     </Routes>
   );
