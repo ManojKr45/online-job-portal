@@ -12,6 +12,7 @@ import StudentDashboard from "@/components/StudentDashboard";
 import RecruiterDashboard from "@/components/RecruiterDashboard";
 import PostJob from "@/components/PostJob";
 import Applicants from "@/components/Applicants";
+import Profile from "@/components/Profile";
 
 
 function App() {
@@ -123,8 +124,8 @@ function App() {
 
       <Route path="/recruiter/dashboard" element={<RecruiterDashboard />} />
       <Route path="/recruiter/post-job" element={<PostJob />} />
-      <Route path="/recruiter/job/:id/applicants" element={<Applicants />}
-/>
+      <Route path="/recruiter/job/:id/applicants" element={<Applicants />}/>
+      <Route path="/profile" element={<Profile />} />
 
     </Routes>
   );
